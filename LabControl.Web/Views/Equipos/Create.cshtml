@@ -1,0 +1,127 @@
+﻿
+@{
+    ViewData["Title"] = "Create";
+}
+
+@model LabControl.Web.Models.Equipos.EquipoCreateViewModel
+
+@{
+    ViewData["Title"] = "Nuevo equipo";
+}
+
+<h1>Registrar Equipo</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Equipo.Codigo" class="form-label"></label>
+        <input asp-for="Equipo.Codigo" class="form-control" />
+        <span asp-validation-for="Equipo.Codigo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipo.NombreEquipo" class="form-label"></label>
+        <input asp-for="Equipo.NombreEquipo" class="form-control" />
+        <span asp-validation-for="Equipo.NombreEquipo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipo.Descripcion" class="form-label"></label>
+        <input asp-for="Equipo.Descripcion" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipo.Marca" class="form-label"></label>
+        <input asp-for="Equipo.Marca" class="form-control" />
+        <span asp-validation-for="Equipo.Marca" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipo.Modelo" class="form-label"></label>
+        <input asp-for="Equipo.Modelo" class="form-control" />
+        <span asp-validation-for="Equipo.Modelo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipo.Serie" class="form-label"></label>
+        <input asp-for="Equipo.Serie" class="form-control" />
+        <span asp-validation-for="Equipo.Serie" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipo.NumeroActivo" class="form-label"></label>
+        <input asp-for="Equipo.NumeroActivo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipo.FechaCompra" class="form-label"></label>
+        <input asp-for="Equipo.FechaCompra" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipo.ValorEstimado" class="form-label"></label>
+        <input asp-for="Equipo.ValorEstimado" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipo.FotoUrl" class="form-label"></label>
+        <input asp-for="Equipo.FotoUrl" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipo.Observaciones" class="form-label"></label>
+        <textarea asp-for="Equipo.Observaciones" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipo.IdCategoria" class="form-label"></label>
+        <select asp-for="Equipo.IdCategoria" class="form-select">
+            <option value="">Seleccione una categoría</option>
+            @foreach (var item in Model.Categorias)
+            {
+                <option value="@item.IdCategoria">@item.NombreCategoria</option>
+            }
+        </select>
+        <span asp-validation-for="Equipo.IdCategoria" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipo.IdUbicacion" class="form-label"></label>
+        <select asp-for="Equipo.IdUbicacion" class="form-select">
+            <option value="">Seleccione una ubicación</option>
+            @foreach (var item in Model.Ubicaciones)
+            {
+                <option value="@item.IdUbicacion">@item.NombreUbicacion</option>
+            }
+        </select>
+        <span asp-validation-for="Equipo.IdUbicacion" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipo.IdEstadoEquipo" class="form-label"></label>
+        <select asp-for="Equipo.IdEstadoEquipo" class="form-select">
+            <option value="">Seleccione un estado</option>
+            @foreach (var item in Model.EstadosEquipo)
+            {
+                <option value="@item.IdEstadoEquipo">@item.NombreEstado</option>
+            }
+        </select>
+        <span asp-validation-for="Equipo.IdEstadoEquipo" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Equipo.Activo" class="form-check-input" />
+        <label asp-for="Equipo.Activo" class="form-check-label"></label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+

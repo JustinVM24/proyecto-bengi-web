@@ -1,0 +1,49 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@model List<LabControl.Web.Models.Equipos.EquipoListDto>
+
+@{
+    ViewData["Title"] = "Equipos";
+}
+
+<h1>Listado de Equipos</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nuevo equipo</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Serie</th>
+            <th>Categoría</th>
+            <th>Ubicación</th>
+            <th>Estado</th>
+            <th>Activo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Codigo</td>
+                <td>@item.NombreEquipo</td>
+                <td>@item.Marca</td>
+                <td>@item.Modelo</td>
+                <td>@item.Serie</td>
+                <td>@item.Categoria</td>
+                <td>@item.Ubicacion</td>
+                <td>@item.EstadoEquipo</td>
+                <td>@(item.Activo ? "Sí" : "No")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
